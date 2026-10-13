@@ -342,12 +342,13 @@ function vrOrderLadders(inst, last, buyBand, sellBand, limit){
   var out = { buy: [], sellAll: [], sellDefaultCount: 0, buyLimitAmt: buyLimitAmt,
               maxBuyQty: 0, limitedByPool: false, refPrice: 0 };
   if (qty > 0){
-    // Don't buy past the point where E would already be restored to V,
-    // even if the pool limit would allow more.
+    // 라오어 중계표는 매수 사다리를 Pool(매수한도)이 바닥날 때까지 만든다.
+    // "E 가 V 로 돌아오는 수량"에서 끊으면 줄이 모자란다 — VR6 35주차 라오어 6줄
+    // (우리 옛 식 4줄), VR7 7주차 1줄(옛 식 0줄). maxBuyQty 는 안내 문구용으로만 남긴다.
     var maxBuyQty = Math.floor(Math.max(0, (V - buyBand) / (buyBand / qty)));
     out.maxBuyQty = maxBuyQty;
     out.buy = buildBandLadder(qty, buyBand, +1, trancheSize, function(cumQty, cumSpent){
-      return cumQty <= maxBuyQty && cumSpent <= buyLimitAmt;
+      return cumSpent <= buyLimitAmt;
     });
     out.limitedByPool = out.buy.length * trancheSize < maxBuyQty;
     // Sell has no pool-based limit — the estimate is where E would return
