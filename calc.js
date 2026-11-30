@@ -538,7 +538,10 @@ function computeMuDay(inst, prev, input){
   var T = (input.tOverride != null && !isNaN(input.tOverride))
     ? Math.max(0, Math.min(a, input.tOverride))
     : muDeriveT(inst, prev, input.fills).T;
-  if (mode === "general"){
+  if (input.forceGeneral){
+    // 다른 계좌로 물량을 옮겨 T 를 줄인 날 — 소진이 풀렸으니 일반 모드로 (원장 2026-11-30)
+    mode = "general"; half = muHalf(T, a);
+  } else if (mode === "general"){
     if (input.exhausted){ mode = "reverse"; reverseFirstDay = true; }
     half = muHalf(T, a);
   } else {
@@ -563,7 +566,8 @@ function computeMuDay(inst, prev, input){
     // 표시로, 그 전 기록은 T를 건드리지 않고 그대로 둔다.
     v: 2,
     tOverride: (input.tOverride != null && !isNaN(input.tOverride)) ? input.tOverride : null,
-    exhausted: !!input.exhausted
+    exhausted: !!input.exhausted,
+    forceGeneral: !!input.forceGeneral
   };
 }
 
@@ -582,7 +586,8 @@ function replayMuDays(inst){
       // 계산한다. 어느 쪽인지는 migrateMuDayInputs 가 미리 표시해둔다.
       tOverride: (d.v === 2) ? d.tOverride : ((typeof d.T === "number") ? d.T : null),
       exhausted: (d.v === 2) ? !!d.exhausted : !!d.reverseFirstDay,
-      seasonPrincipal: d.seasonReset ? d.seasonReset.principal : null
+      seasonPrincipal: d.seasonReset ? d.seasonReset.principal : null,
+      forceGeneral: !!d.forceGeneral
     });
     res.id = d.id;
     res.v = d.v;
