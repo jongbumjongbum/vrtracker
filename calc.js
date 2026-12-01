@@ -700,7 +700,13 @@ function muFirstRow(starTrigger, close){
   if (big != null && big < starTrigger) return { label: "큰수", price: big };
   return { label: "★지점", price: starTrigger };
 }
+// 매수만 하는 기록(inst.buyOnly, 원장 2026-12-01 「티큐 모으기」): 무매와 같은 매수 줄, 매도는 0주.
 function muOrderPlan(inst, last, livePrice){
+  var p = muOrderPlanFull(inst, last, livePrice);
+  if (inst.buyOnly){ p.buyOnly = true; p.sellQty = 0; p.sellQuarterQty = 0; p.sellRestQty = 0; }
+  return p;
+}
+function muOrderPlanFull(inst, last, livePrice){
   var a = inst.splitCount;
   var base = MU_BASE_PCT[inst.ticker] || 15;
   var restPrice = last.avgCost > 0 ? round2(last.avgCost * (1 + base/100)) : null;
