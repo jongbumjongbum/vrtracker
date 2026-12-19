@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-20T02:48:53+09:00",
+ "updated_at": "2026-12-20T04:03:03+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
    "remaining_percent": 70,
    "reset_at": "2026-12-26T02:29:00+09:00",
-   "measured_at": "2026-12-20T02:48:53+09:00",
+   "measured_at": "2026-12-20T04:03:03+09:00",
    "source": "Muse 구독 상태 조회 실측",
    "note": "주간 한도 30% 사용"
   },
   "pickle": {
    "remaining_percent": null,
-   "reset_at": "2026-12-20T04:00:00+09:00",
+   "reset_at": "2026-12-21T04:00:00+09:00",
    "measured_at": "2026-12-19T22:16:00+09:00",
    "source": "피클 자기 보고 (#483 코멘트 7867707825)",
    "note": "% 미확인 · 앱 내부 조회 불가",
