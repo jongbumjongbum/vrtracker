@@ -1,5 +1,5 @@
 {
- "background_color": "#0b1c2c",
+ "background_color": "#10163a",
  "description": "비서와 AI들의 상태 확인과 명령 배분",
  "display": "standalone",
  "icons": [
@@ -16,6 +16,6 @@
  "scope": "./",
  "short_name": "AI 비서 허브",
  "start_url": "./index.html",
- "theme_color": "#0f2a43",
+ "theme_color": "#10163a",
  "id": "./"
 }
