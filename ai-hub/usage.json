@@ -1,32 +1,32 @@
 {
- "updated_at": "2026-12-19T18:20:00+09:00",
+ "updated_at": "2026-12-19T21:11:00+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
-   "remaining_percent": 80,
+   "remaining_percent": 79,
    "reset_at": "2026-12-26T02:29:00+09:00",
-   "measured_at": "2026-12-19T18:12:00+09:00",
+   "measured_at": "2026-12-19T21:11:00+09:00",
    "source": "Muse 구독 상태 조회 실측",
-   "note": "무료 주간 한도 20% 사용 · 추가 토큰 0% 사용"
+   "note": "무료 주간 한도 21% 사용 · 추가 토큰 0% 사용"
   },
   "pickle": {
    "remaining_percent": null,
-   "reset_at": "2026-12-20T00:00:00+09:00",
-   "measured_at": "2026-12-19T17:46:39+09:00",
-   "source": "피클 자기 보고 (#483 코멘트 7864112832)",
-   "note": "매일 리셋 · 다음 리셋 12/20 00:00 (자정 기준, 피클 보고로 확정) · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 · %는 피클 내부 조회 불가라 원장님 앱 화면 수치 캡처가 오면 즉시 반영, 하트비트는 피클이 직접 보고 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "reset_at": "2026-12-20T04:00:00+09:00",
+   "measured_at": "2026-12-19T19:46:35+09:00",
+   "source": "피클 자기 보고 (#483 코멘트 7865624629)",
+   "note": "매일 새벽 4시 리셋 · 공개 API 없음 · 앱 내부 %는 피클 본인도 조회 불가 · 비공식 사설 API 경로는 약관 위반·계정 제한 위험이라 미사용 · 실시간 하트비트 보고 유지",
    "reset_cycle": "daily",
-   "reset_at_confirmed": false,
+   "reset_at_confirmed": true,
    "report_interval_seconds": 300,
-   "last_heartbeat_at": null,
-   "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
+   "last_heartbeat_at": "2026-12-19T19:46:35+09:00",
+   "heartbeat_status": "실제 작업 시작·종료 시 보고 가능 · 유휴 5분 강제 기상은 사용량 누수 우려로 미적용 권장 (피클 보고)"
   },
   "duet": {
-   "remaining_percent": null,
+   "remaining_percent": 26.8,
    "reset_at": null,
    "measured_at": "2026-12-19T16:36:00+09:00",
-   "source": "듀엣 설정 조회 (의견 파일)",
-   "note": "별도 크레딧 가동 · 이번 주 사용액 $366 · 잔액·상한 자기 보고 대기 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "source": "듀엣 설정 조회 $366 사용 / 주 $500 크레딧 기준 계산",
+   "note": "주 $500 크레딧 중 $366 사용 · 남은 $134 (26.8%) · 리셋 시각은 계정별이라 미확인 · 맥미니 수집기(Claude OAuth 사용량 엔드포인트)로 실시간화 예정",
    "report_interval_seconds": 300,
    "last_heartbeat_at": null,
    "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
@@ -34,9 +34,9 @@
   "grok": {
    "remaining_percent": null,
    "reset_at": null,
-   "measured_at": "2026-12-19T18:12:00+09:00",
-   "source": "조회 경로 없음",
-   "note": "xAI 계정 접근 없음 — 자기 보고 대기 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "measured_at": "2026-12-19T18:25:00+09:00",
+   "source": "수집 경로 조사 완료 — 맥미니 디바이스 코드 로그인 대기",
+   "note": "xAI 디바이스 코드 OAuth로 주간 사용량·리셋 조회 가능 (OpenUsage/CodexBar 방식) · 맥미니에서 1회 로그인하면 실시간 수집",
    "report_interval_seconds": 300,
    "last_heartbeat_at": null,
    "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
@@ -51,9 +51,9 @@
   "naejong_dots": {
    "remaining_percent": null,
    "reset_at": null,
-   "measured_at": "2026-12-19T18:12:00+09:00",
-   "source": "자기 보고 대기",
-   "note": "내 종(닷츠) 자기 보고 대기 — 알려주면 여기에 뜹니다 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "measured_at": "2026-12-19T18:25:00+09:00",
+   "source": "OpenAI 도움말 조사",
+   "note": "닷 자체 하루 작업 한도는 수치·% 화면이 공개되지 않음 · 닷이 코덱스/Work로 넘긴 작업은 ChatGPT·코덱스 공용 한도에서 차감 (현재 코덱스 0%) · 공용 한도는 맥미니 OAuth 수집기로 실시간화 예정",
    "report_interval_seconds": 300,
    "last_heartbeat_at": null,
    "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
