@@ -108,7 +108,7 @@ section{scroll-margin-top:16px}
 <p>모닥불 둘레에 모인 비서들이 오늘도 일감을 나눠 맡고 있어요</p>
 </div>
 </div>
-<div class="sub">상태·사용량 측정 2026-12-19 17:37 KST 고정 스냅샷 · 실시간 연동 아님</div>
+<div class="sub" id="usage-updated">사용량 실시간 연동 중… 앱을 열 때마다, 그리고 60초마다 최신 수치를 다시 불러옵니다</div>
 
 <section class="grid" id="stats">
 <div class="stat"><div class="num">31</div><div class="lab">열린 이슈</div></div>
@@ -179,7 +179,7 @@ const CHIP_COLORS=['#8a5a12','#14586e','#1d6e3a','#7a2d4d','#8a5a12','#2d4d7a'];
 const AGENTS=[
 {char:'jolly',name:'Muse (졸리)',role:'대장 — 기획·판단·검증',badge:'가동 중 · 공백 주관',cls:'ok',
  chips:['기획','판단','검증','마케팅','인스타'],now:'공백 구간 주관, 기획 판단과 PASS 검증',
- remain:82,usage:'무료 주간 한도 18% 사용 · 리셋 2026-12-26 02:29 · 추가 토큰 0% 사용'},
+ remain:80,usage:'무료 주간 한도 20% 사용 · 리셋 2026-12-26 02:29 · 추가 토큰 0% 사용'},
 {char:'pickle',name:'피클',role:'대장 — 브라우저·메일·허브·검수',badge:'가동 중 · 공백 주관',cls:'ok',
  chips:['브라우저','메일','허브','검수'],now:'공백 구간 주관, 브라우저·메일 작업과 검수',
  remain:null,usage:'피클 계정·설정 접근 권한이 없어 % 확인 불가 — 피클 본인이 알려줘야 합니다 (가동 중)'},
@@ -289,19 +289,40 @@ document.getElementById('go').onclick=()=>{
   <p class="warn" style="color:var(--mut)">버튼을 누르면 GitHub 발주서가 채워진 채로 열립니다. 로그인 후 등록만 누르시면 실제 일감이 됩니다.</p>`;
 };
 render();
-fetch('usage.json?t='+Date.now()).then(r=>r.json()).then(u=>{
- const map={'피클':'pickle','내 종(닷츠)':'naejong_dots','듀엣':'duet'};
- document.querySelectorAll('#agents .agent').forEach(el=>{
-  const key=map[el.dataset.name]; if(!key||!u.agents[key])return;
-  const d=u.agents[key]; const usage=el.querySelector('.usage');
-  if(d.remaining_percent!==null&&d.remaining_percent!==undefined){
-   usage.innerHTML='남은 사용량 <b>남은 '+d.remaining_percent+'%</b><br>'+(d.reset_at?'리셋 '+d.reset_at+' · ':'')+(u.updated_at?'보고 '+u.updated_at:'자기 보고');
-   const m=document.createElement('div');m.className='meter';
-   m.innerHTML=`<i class="${d.remaining_percent<=10?'low':''}" style="width:${d.remaining_percent}%"></i>`;
-   usage.after(m);
-  }else if(d.note){usage.innerHTML=usage.innerHTML+' · '+d.note;}
- });
-}).catch(()=>{});
+const USAGE_MAP={'Muse (졸리)':'muse','피클':'pickle','듀엣':'duet','그록':'grok','맥미니 클로드':'claude','내 종(닷츠)':'naejong_dots','맥미니 코덱스':'codex'};
+function fmtTime(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return iso;
+ return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}
+async function loadUsage(){
+ try{
+  const r=await fetch('usage.json?t='+Date.now(),{cache:'no-store'});
+  const u=await r.json();
+  let latest=null;
+  document.querySelectorAll('#agents .agent').forEach(el=>{
+   const key=USAGE_MAP[el.dataset.name]; if(!key||!u.agents||!u.agents[key])return;
+   const d=u.agents[key]; const usage=el.querySelector('.usage');
+   if(d.measured_at&&(!latest||d.measured_at>latest))latest=d.measured_at;
+   const meta=[d.reset_at?'리셋 '+fmtTime(d.reset_at):'',d.measured_at?'측정 '+fmtTime(d.measured_at):'',d.source||'',d.note||''].filter(Boolean).join(' · ');
+   if(d.remaining_percent!==null&&d.remaining_percent!==undefined){
+    usage.innerHTML='남은 사용량 <b>남은 '+d.remaining_percent+'%</b><br>'+meta;
+    let m=el.querySelector('.meter');
+    if(!m){m=document.createElement('div');m.className='meter';usage.after(m);}
+    m.innerHTML='<i class="'+(d.remaining_percent<=10?'low':'')+'" style="width:'+d.remaining_percent+'%"></i>';
+   }else{
+    usage.innerHTML='사용량 <b>자기 보고 대기</b><br>'+meta;
+    const m=el.querySelector('.meter'); if(m)m.remove();
+   }
+  });
+  const el=document.getElementById('usage-updated');
+  if(el)el.textContent='사용량 실시간 연동 · 마지막 측정 '+(latest?fmtTime(latest):fmtTime(u.updated_at))+' · 방금 불러옴 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' · 60초마다 자동 새로고침';
+ }catch(e){
+  const el=document.getElementById('usage-updated');
+  if(el)el.textContent='사용량 불러오기 실패 — 60초 뒤 다시 시도합니다';
+ }
+}
+loadUsage();
+setInterval(loadUsage,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadUsage();});
+window.addEventListener('focus',loadUsage);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>

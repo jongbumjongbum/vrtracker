@@ -1,5 +1,5 @@
-const CACHE = 'ai-hub-v13';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './usage.json'];
+const CACHE = 'ai-hub-v14';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

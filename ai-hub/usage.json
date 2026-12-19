@@ -1,1 +1,55 @@
-{"updated_at":null,"agents":{"pickle":{"remaining_percent":null,"reset_at":null,"note":"자기 보고 대기"},"naejong_dots":{"remaining_percent":null,"reset_at":null,"note":"자기 보고 대기"},"duet":{"remaining_percent":null,"reset_at":null,"note":"자기 보고 대기"}}}
+{
+ "updated_at": "2026-12-19T18:12:00+09:00",
+ "refresh_interval_seconds": 60,
+ "agents": {
+  "muse": {
+   "remaining_percent": 80,
+   "reset_at": "2026-12-26T02:29:00+09:00",
+   "measured_at": "2026-12-19T18:12:00+09:00",
+   "source": "Muse 구독 상태 조회 실측",
+   "note": "무료 주간 한도 20% 사용 · 추가 토큰 0% 사용"
+  },
+  "pickle": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-19T17:46:39+09:00",
+   "source": "피클 자기 보고 (#483 코멘트 7864112832)",
+   "note": "피클 내부에서 조회 불가, 원장님 앱 화면에서만 확인 가능 — 수치 캡처 주시면 즉시 반영"
+  },
+  "duet": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-19T16:36:00+09:00",
+   "source": "듀엣 설정 조회 (의견 파일)",
+   "note": "별도 크레딧 가동 · 이번 주 사용액 $366 · 잔액·상한 자기 보고 대기"
+  },
+  "grok": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-19T18:12:00+09:00",
+   "source": "조회 경로 없음",
+   "note": "xAI 계정 접근 없음 — 자기 보고 대기"
+  },
+  "claude": {
+   "remaining_percent": 0,
+   "reset_at": "2026-12-20T17:00:00+09:00",
+   "measured_at": "2026-12-19T18:12:00+09:00",
+   "source": "한도 소진 상태 확인",
+   "note": "주간 한도 소진"
+  },
+  "naejong_dots": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-19T18:12:00+09:00",
+   "source": "자기 보고 대기",
+   "note": "내 종(닷츠) 자기 보고 대기 — 알려주면 여기에 뜹니다"
+  },
+  "codex": {
+   "remaining_percent": 0,
+   "reset_at": "2026-12-22T08:45:00+09:00",
+   "measured_at": "2026-12-19T11:27:00+09:00",
+   "source": "원장님 폰 앱 확인",
+   "note": "주간 한도 0% · 크레딧 0"
+  }
+ }
+}
