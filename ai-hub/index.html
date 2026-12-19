@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 비서 허브</title>
+<meta name="theme-color" content="#0f2a43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 비서 허브">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b1c2c;--card:#12293d;--line:#1f415e;--tx:#eef5fb;--mut:#9db8cc;--acc:#57c7a3;--warn:#ffb454;--bad:#ff7a7a}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom))}
+header{padding:18px 2px 6px}.hero{width:100%;max-height:300px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.num{font-size:28px;font-weight:800}.lab{color:var(--mut);font-size:12px;margin-top:2px}
+h2{font-size:17px;margin:22px 0 10px}
+textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:#0d2236;color:var(--tx);padding:12px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{border:1px solid var(--line);background:#173550;color:var(--tx);border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.on{background:var(--acc);color:#06231a;border-color:var(--acc);font-weight:700}
+button.primary{background:var(--acc);color:#06231a;border-color:var(--acc);font-weight:800;flex:1}
+.warn{color:var(--warn);font-size:13px;line-height:1.5}
+.agent{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.agent:last-child{border-bottom:0}.role{color:var(--mut);font-size:13px;margin-top:2px;line-height:1.45}
+.badge{white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:999px;background:#173550;color:var(--mut);height:fit-content}
+.badge.ok{color:var(--acc)}.badge.bad{color:var(--bad)}.badge.wait{color:var(--warn)}
+.qitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#0d2236}
+.qitem .meta{color:var(--mut);font-size:13px;line-height:1.6;margin-top:6px}
+a.btn{display:inline-block;text-decoration:none;background:var(--acc);color:#06231a;font-weight:800;border-radius:999px;padding:11px 16px;font-size:15px}
+.small{color:var(--mut);font-size:12px;line-height:1.6}
+.meter{height:8px;border-radius:99px;background:#0d2236;border:1px solid var(--line);margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}.meter i.low{background:var(--bad)}
+.usage{color:var(--mut);font-size:12px;margin-top:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<img class="hero" src="icon.svg" alt="AI 비서들이 모닥불에 둘러앉은 그림">
+<h1>AI 비서 허브</h1>
+<div class="sub">상태·사용량 측정 시각 2026-12-19 17:37 KST 고정 스냅샷 · 실시간 연동 아님<br>이 화면은 링크를 아는 사람이 볼 수 있습니다. 명령 큐는 이 기기에만 저장되고, 실제 일감 등록은 원장님 GitHub 로그인 없이는 안 됩니다.</div>
+</header>
+
+<p class="warn">보안 안내: 링크를 아는 사람은 이 화면을 볼 수 있지만, 명령 큐는 이 기기에만 저장되고 실제 일감 등록은 원장님 GitHub 로그인 없이는 안 됩니다. 개인정보·비밀번호·인증 코드는 입력하지 마세요.</p>
+<section class="grid">
+<div class="card"><div class="num">31</div><div class="lab">열린 이슈 (agent-hq)</div></div>
+<div class="card"><div class="num">19</div><div class="lab">막힌 이슈</div></div>
+<div class="card"><div class="num">21</div><div class="lab">우선순위 높음</div></div>
+<div class="card"><div class="num">0</div><div class="lab">담당 라벨 누락</div></div>
+<div class="card"><div class="num" id="cd-claude">-</div><div class="lab">클로드 리셋 12/20 17:00</div></div>
+<div class="card"><div class="num" id="cd-codex">-</div><div class="lab">코덱스 리셋 12/22(화) 08:45</div></div>
+</section>
+<p class="warn">워커 하트비트 11:05 이후 없음 — 클로드·코덱스 동시 한도 소진 구간입니다. 공백 주관은 듀엣·피클·Muse가 나눠 맡습니다.</p>
+
+<h2>명령 내리기</h2>
+<div class="card">
+<textarea id="cmd" placeholder="예: 홈페이지 칼럼 3편 기획해줘 / API 버그 고쳐줘 / 메일 확인해줘"></textarea>
+<p class="warn">개인정보·비밀번호·인증 코드는 입력하지 마세요.</p>
+<div class="row" id="urg">
+<button data-u="긴급">긴급</button><button data-u="보통" class="on">보통</button><button data-u="낮음">낮음</button>
+</div>
+<div class="row"><button class="primary" id="go">명령 내리기</button></div>
+<div id="result"></div>
+</div>
+
+<h2>명령 큐 <span class="small" id="qcount"></span></h2>
+<div id="queue"></div>
+
+<h2>비서와 AI들</h2>
+<div class="card" id="agents"></div>
+
+<h2>게이트 일정</h2>
+<div class="card" id="gates"></div>
+
+<h2>확정 구조</h2>
+<div class="card small" style="font-size:13px;color:var(--tx)">
+장부: agent-hq 이슈가 발주 장부입니다.<br>
+전달: 웹훅 즉시 깨우기 + 듀엣→맥미니 세션 직통, emma는 보조 채널.<br>
+대체 순서: 클로드↔코덱스 → 듀엣·피클·Muse → agy 검토.<br>
+관제: AI가 아닌 스크립트 하트비트 감시(15분 의심·30분 정지).<br>
+검증: 완료 조건 고정, 작성자≠검수자, 이슈 만든 대장이 PASS 책임.
+</div>
+
+<script>
+const AGENTS=[
+["Muse","대장 · 기획·판단·검증","가동 중 · 공백 주관","ok",82,"남은 사용량 82% · 주간 한도 18% 사용 · 리셋 12/26 02:29"],
+["피클","대장 · 브라우저·메일·허브 검수","가동 중 · 공백 주관","ok",null,"사용량 조회 경로 없음 — 피클 계정·설정 접근 권한이 없어 % 확인 불가, 피클 본인이 알려줘야 함"],
+["듀엣","대장 · 클라우드 작업 + 맥미니 직통 · 실제 캐릭터 없음(주황 원 로고만)","별도 크레딧 가동","ok",null,"별도 크레딧 · 이번 주 사용액 $366 · 잔액·상한 미확인(듀엣 본인 조회 필요)"],
+["내 종","공동 대장 추가 진행 중","진행 중","wait",null,"합류 준비 중 — 사용량 해당 없음"],
+["그록","독립 반박 검토","대기","wait",null,"사용량 조회 경로 없음 — xAI 계정 접근 없음"],
+["맥미니 클로드","맥 루틴·홈페이지·콘텐츠 · 클로드(Clawd) 별도","한도 소진 · 12/20 17:00 리셋","bad",0,"남은 사용량 0% · 주간 한도 소진 · 리셋 12/20 17:00"],
+["닷츠","오픈AI 개인 비서 · 흰 털 구름 · 코덱스와 별개","대기","wait",null,"사용량 조회 경로 없음 — 오픈AI 개인 비서 계정 조회 경로 없음"],
+["맥미니 코덱스","코드·API·인프라 · 파란 구름 로봇(화면 얼굴 >_) · 닷츠와 별개","한도 0% · 12/22(화) 08:45 리셋","bad",0,"남은 사용량 0% · 크레딧 0 · 리셋 12/22(화) 08:45"],
+["옵시디언 볼트","공유 두뇌 기록","피클 기록 시험 대기","wait",null,"기록 저장소 — 사용량 개념 없음"],
+["emma","비서 간 전달 채널","서버 가동 · 가입 끝단 막힘","wait",null,"전달 서버 — 사용량 개념 없음"]];
+document.getElementById('agents').innerHTML=AGENTS.map(a=>
+`<div class="agent"><div style="flex:1"><b>${a[0]}</b><div class="role">${a[1]}</div><div class="usage">${a[5]}</div>${a[4]!==null?`<div class="meter"><i class="${a[4]<=10?'low':''}" style="width:${a[4]}%"></i></div>`:''}</div><span class="badge ${a[3]}">${a[2]}</span></div>`).join('');
+
+const GATES=[
+["12/20 17:00","클로드 한도 리셋"],
+["12/22 08:45","코덱스 한도 리셋"]];
+document.getElementById('gates').innerHTML=GATES.map(g=>
+`<div class="agent"><div><b>${g[0]}</b></div><span class="badge">${g[1]}</span></div>`).join('');
+
+function cd(id,iso){const el=document.getElementById(id);const t=new Date(iso)-new Date();
+ if(t<=0){el.textContent='리셋됨';return}
+ const h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4);
+ el.textContent=h>=24?Math.floor(h/24)+'일 '+(h%24)+'시간':h+'시간 '+m+'분';}
+function tick(){cd('cd-claude','2026-12-20T17:00:00+09:00');cd('cd-codex','2026-12-22T08:45:00+09:00');}
+tick();setInterval(tick,60000);
+
+let urg='보통';
+document.querySelectorAll('#urg button').forEach(b=>b.onclick=()=>{
+ urg=b.dataset.u;document.querySelectorAll('#urg button').forEach(x=>x.classList.toggle('on',x===b));});
+
+const CLAUDE_OK=()=>new Date()>new Date('2026-12-20T17:00:00+09:00');
+const CODEX_OK=()=>new Date()>new Date('2026-12-22T08:45:00+09:00');
+function allocate(text){
+ const t=text.toLowerCase();
+ const coding=/코드|버그|api|개발|스크립트|서버|배포|자동화|코딩/.test(t);
+ const mail=/메일|브라우저|예약|사이트|확인해|조회/.test(t);
+ const content=/홈페이지|칼럼|콘텐츠|인스타|릴스|기획|글/.test(t);
+ if(mail&&!coding)return{owner:'피클',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능 (피클 가동 중)'};
+ if(coding){
+   if(CODEX_OK())return{owner:'맥미니 코덱스',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능'};
+   if(urg==='긴급')return{owner:'듀엣 (클라우드 대체)',reviewer:'Muse',label:'agent:codex',state:'긴급이라 듀엣이 먼저 착수, 코덱스 리셋 후 인계'};
+   return{owner:'맥미니 코덱스',reviewer:'Muse',label:'agent:codex',state:'큐 대기 · 12/22(화) 08:45 리셋 후 자동 착수'};
+ }
+ if(content){
+   if(CLAUDE_OK())return{owner:'맥미니 클로드',reviewer:'피클',label:'agent:claude',state:'즉시 착수 가능'};
+   return{owner:'Muse (직접 기획 대체)',reviewer:'피클',label:'agent:claude',state:'클로드 한도 구간이라 Muse가 기획부터 착수, 12/20 17:00 후 인계'};
+ }
+ return{owner:'Muse',reviewer:'피클',label:'agent:codex',state:'즉시 착수 가능'};
+}
+const KEY='ai-hub-queue-v1';
+const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=q=>localStorage.setItem(KEY,JSON.stringify(q));
+function issueURL(item){
+ const title='[명령] '+item.text.slice(0,60);
+ const body=['## 목표',item.text,'','## 배분','- 담당: '+item.owner,'- 검수자: '+item.reviewer,
+ '- 긴급도: '+item.urg,'- 상태: '+item.state,'','## 완료 조건','- 착수 하트비트와 완료 증빙을 이 이슈에 게시',
+ '- 작성자와 검수자를 분리하고, 이슈 만든 대장이 PASS 판정','',
+ '## 금지','- 개인정보·자격정보를 이슈에 남기지 않기','- 멈춤 금지: 막히면 대체 경로로 이어가기'].join('\n');
+ return 'https://github.com/jongbumjongbum/agent-hq/issues/new?title='+encodeURIComponent(title)
+  +'&body='+encodeURIComponent(body)+'&labels='+encodeURIComponent(item.label+',priority:high');
+}
+function render(){
+ const q=load();
+ document.getElementById('qcount').textContent='· '+q.length+'건 · 이 기기에 저장됩니다';
+ document.getElementById('queue').innerHTML=q.length?q.map((it,i)=>`
+ <div class="qitem"><b>${it.text.replace(/</g,'&lt;')}</b>
+ <div class="meta">담당 ${it.owner} · 검수 ${it.reviewer} · 긴급도 ${it.urg}<br>${it.state} · ${it.at}</div>
+ <div class="row"><a class="btn" href="${issueURL(it)}" target="_blank" rel="noopener">agent-hq에 발주 등록</a>
+ <button onclick="done(${i})">완료로 지우기</button></div></div>`).join('')
+ :'<div class="card small">아직 명령이 없습니다. 위 콘솔에서 첫 명령을 내려 보세요.</div>';
+}
+function done(i){const q=load();q.splice(i,1);save(q);render();}
+document.getElementById('go').onclick=()=>{
+ const text=document.getElementById('cmd').value.trim();
+ if(!text){alert('명령 내용을 입력해 주세요.');return}
+ const a=allocate(text);
+ const item={text,urg,...a,at:new Date().toLocaleString('ko-KR')};
+ const q=load();q.unshift(item);save(q);render();
+ document.getElementById('cmd').value='';
+ document.getElementById('result').innerHTML=
+ `<p class="warn" style="color:var(--acc)">배분 완료: 담당 ${a.owner} · 검수 ${a.reviewer}<br>${a.state}</p>
+  <div class="row"><a class="btn" href="${issueURL(item)}" target="_blank" rel="noopener">지금 agent-hq에 발주 등록하기</a></div>
+  <p class="small">버튼을 누르면 GitHub 발주서가 채워진 채로 열립니다. 로그인 후 등록만 누르시면 실제 일감이 됩니다.</p>`;
+};
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>

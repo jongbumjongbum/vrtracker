@@ -1,0 +1,21 @@
+{
+ "background_color": "#0b1c2c",
+ "description": "비서와 AI들의 상태 확인과 명령 배분",
+ "display": "standalone",
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "any",
+   "src": "icon.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "lang": "ko",
+ "name": "AI 비서 허브",
+ "orientation": "portrait",
+ "scope": "./",
+ "short_name": "AI 비서 허브",
+ "start_url": "./index.html",
+ "theme_color": "#0f2a43",
+ "id": "./"
+}
