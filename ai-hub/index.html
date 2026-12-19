@@ -179,27 +179,27 @@ const CHIP_COLORS=['#8a5a12','#14586e','#1d6e3a','#7a2d4d','#8a5a12','#2d4d7a'];
 const AGENTS=[
 {char:'jolly',name:'Muse (졸리)',role:'대장 — 기획·판단·검증',badge:'가동 중 · 공백 주관',cls:'ok',
  chips:['기획','판단','검증','마케팅','인스타'],now:'공백 구간 주관, 기획 판단과 PASS 검증',
- remain:80,usage:'무료 주간 한도 20% 사용 · 리셋 2026-12-26 02:29 · 추가 토큰 0% 사용'},
+ remain:79,usage:'리셋 12/26 02:29'},
 {char:'pickle',name:'피클',role:'대장 — 브라우저·메일·허브·검수',badge:'가동 중 · 공백 주관',cls:'ok',
  chips:['브라우저','메일','허브','검수'],now:'공백 구간 주관, 브라우저·메일 작업과 검수',
- remain:null,usage:'매일 리셋 · 실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고'},
+ remain:null,usage:'% 미확인 · 다음 리셋 새벽 4시'},
 {char:'duet',name:'듀엣',role:'대장 · 클라우드 작업 + 맥미니 직통 · 캐릭터 없이 로고만',badge:'별도 크레딧 가동',cls:'ok',
  chips:['클라우드','맥미니 직통'],now:'별도 크레딧으로 공백 구간 작업 주관',
- remain:null,usage:'별도 크레딧 · 이번 주 사용액 $366 · 실시간 보고 대기 — 작업마다, 작업 중 5분마다'},
+ remain:26.8,usage:'주 $500 중 $366 사용'},
 {char:'grok',name:'그록',role:'독립 반박 검토 · 공식 마스코트 없음',badge:'대기',cls:'wait',
- chips:['반박 검토'],now:'검토 요청 대기',remain:null,usage:'실시간 보고 대기 — 작업마다, 작업 중 5분마다 xAI 사용량 보고'},
+ chips:['반박 검토'],now:'검토 요청 대기',remain:null,usage:'% 미확인 · 맥미니 1회 로그인 필요'},
 {char:'clawd',name:'맥미니 클로드',role:'맥 루틴·홈페이지·콘텐츠 · 클로드(Clawd) 별도',badge:'한도 소진 · 12/20 17:00 리셋',cls:'bad',
  chips:['홈페이지','콘텐츠','맥 루틴'],now:'주간 한도 소진, 리셋 후 자동 재개',
- remain:0,usage:'주간 한도 소진 · 리셋 12/20 17:00'},
+ remain:0,usage:'리셋 12/20 17:00'},
 {char:'dots',name:'내 종(닷츠)',role:'오픈AI 개인 비서 · 흰 털 구름 · 코덱스와 별개',badge:'대기',cls:'wait',
- chips:['개인 비서'],now:'합류·자기 보고 대기',remain:null,usage:'실시간 보고 대기 — 작업마다, 작업 중 5분마다 보고'},
+ chips:['개인 비서'],now:'합류 대기',remain:null,usage:'% 미확인 · 자체 % 화면 없음'},
 {char:'codex',name:'맥미니 코덱스',role:'코드·API·인프라 · 파란 구름 로봇 · 닷츠와 별개',badge:'한도 0% · 12/22(화) 08:45 리셋',cls:'bad',
  chips:['코드','API','인프라'],now:'주간 한도 0%, 리셋 후 큐 자동 착수',
- remain:0,usage:'크레딧 0 · 리셋 12/22(화) 08:45'},
+ remain:0,usage:'리셋 12/22(화) 08:45'},
 {char:'obsidian',name:'옵시디언 볼트',role:'공유 두뇌 기록',badge:'피클 기록 시험 대기',cls:'wait',
- chips:['기록'],now:'공유 두뇌 기록 저장',remain:null,usage:'기록 저장소 — 사용량 개념 없음'},
+ chips:['기록'],now:'공유 두뇌 기록 저장',remain:null,usage:'사용량 해당 없음'},
 {char:'emma',name:'emma',role:'비서 간 전달 채널',badge:'서버 가동 · 가입 끝단 막힘',cls:'wait',
- chips:['전달 채널'],now:'서버 가동, Muse 가입 끝단 막힘',remain:null,usage:'전달 서버 — 사용량 개념 없음'}];
+ chips:['전달 채널'],now:'서버 가동, Muse 가입 끝단 막힘',remain:null,usage:'사용량 해당 없음'}];
 const BADGE_CHAR={grok:'𝕏',obsidian:'◆',emma:'…'};
 function ava(char){
  if(BADGE_CHAR[char])return `<div class="ava ava-badge ava-${char}">${BADGE_CHAR[char]}</div>`;
@@ -211,7 +211,7 @@ document.getElementById('agents').innerHTML=AGENTS.map(a=>
 <div class="role">${a.role}</div>
 <div class="chips">${a.chips.map((c,i)=>`<span class="chip" style="background:${CHIP_COLORS[i%CHIP_COLORS.length]}">${c}</span>`).join('')}</div>
 <div class="now"><em>지금</em> · ${a.now}</div>
-<div class="usage">${a.remain!==null?'남은 사용량 <b>남은 '+a.remain+'%</b><br>':'사용량 <b>'+(a.remain===null?'조회 경로 없음':'')+'</b><br>'}${a.usage}</div>
+<div class="usage">${a.remain!==null?'남은 사용량 <b>남은 '+a.remain+'%</b><br>':'사용량 <b>'+(a.remain===null?'미확인':'')+'</b><br>'}${a.usage}</div>
 ${a.remain!==null?`<div class="meter"><i class="${a.remain<=10?'low':''}" style="width:${a.remain}%"></i></div>`:''}
 </div></div>`).join('');
 
@@ -301,22 +301,24 @@ async function loadUsage(){
    const key=USAGE_MAP[el.dataset.name]; if(!key||!u.agents||!u.agents[key])return;
    const d=u.agents[key]; const usage=el.querySelector('.usage');
    if(d.measured_at&&(!latest||d.measured_at>latest))latest=d.measured_at;
-   let hb='';
+   const REASON={pickle:'% 미확인 · 앱 내부 조회 불가',naejong_dots:'% 미확인 · 자체 % 화면 없음',grok:'% 미확인 · 맥미니 1회 로그인 필요',duet:'리셋 시각 미확인'};
+   const parts=[];
+   if(d.remaining_percent===null||d.remaining_percent===undefined)parts.push(REASON[key]||'% 미확인');
+   if(d.reset_at)parts.push((key==='pickle'?'다음 리셋 ':'리셋 ')+fmtTime(d.reset_at));
+   else if(d.remaining_percent!==null&&d.remaining_percent!==undefined&&REASON[key])parts.push(REASON[key]);
    if(['pickle','naejong_dots','duet','grok'].includes(key)){
-    const nextReset=d.reset_at?new Date(d.reset_at):null;
-    const mins=nextReset?Math.max(0,Math.round((nextReset-new Date())/60000)):'';
-    hb=(key==='pickle'?'매일 리셋':'실시간 보고')+(nextReset?' · 다음 리셋 '+fmtTime(d.reset_at)+(key==='pickle'&&!d.reset_at_confirmed?' (자정 기준, 확정 대기)':'')+' · '+Math.floor(mins/60)+'시간 '+(mins%60)+'분 남음':'')
-      +(d.last_heartbeat_at?' · 마지막 하트비트 '+fmtTime(d.last_heartbeat_at)+' ('+Math.max(0,Math.round((new Date()-new Date(d.last_heartbeat_at))/60000))+'분 전'+(Math.round((new Date()-new Date(d.last_heartbeat_at))/60000)>10?' · 보고 지연':'')+')':' · 하트비트 대기')
-      +(d.heartbeat_status?' · '+d.heartbeat_status:'');
+    parts.push(d.last_heartbeat_at?'마지막 하트비트 '+fmtTime(d.last_heartbeat_at):'하트비트 없음');
+   }else if(d.measured_at){
+    parts.push('측정 '+fmtTime(d.measured_at));
    }
-   const meta=[hb,d.reset_at&&!['pickle','naejong_dots','duet','grok'].includes(key)?'리셋 '+fmtTime(d.reset_at):'',d.measured_at?'측정 '+fmtTime(d.measured_at):'',d.source||'',d.note||''].filter(Boolean).join(' · ');
+   const meta=parts.join(' · ');
    if(d.remaining_percent!==null&&d.remaining_percent!==undefined){
-    usage.innerHTML='남은 사용량 <b>남은 '+d.remaining_percent+'%</b><br>'+meta;
+    usage.innerHTML='남은 사용량 <b>'+d.remaining_percent+'%</b><br>'+meta;
     let m=el.querySelector('.meter');
     if(!m){m=document.createElement('div');m.className='meter';usage.after(m);}
     m.innerHTML='<i class="'+(d.remaining_percent<=10?'low':'')+'" style="width:'+d.remaining_percent+'%"></i>';
    }else{
-    usage.innerHTML='사용량 <b>자기 보고 대기</b><br>'+meta;
+    usage.innerHTML='남은 사용량 <b>미확인</b><br>'+meta;
     const m=el.querySelector('.meter'); if(m)m.remove();
    }
   });
