@@ -171,6 +171,16 @@ document.getElementById('go').onclick=()=>{
   <p class="small">버튼을 누르면 GitHub 발주서가 채워진 채로 열립니다. 로그인 후 등록만 누르시면 실제 일감이 됩니다.</p>`;
 };
 render();
+fetch('usage.json?t='+Date.now()).then(r=>r.json()).then(u=>{
+ const map={'피클':'pickle','내 종(닷츠)':'naejong_dots','듀엣':'duet'};
+ document.querySelectorAll('#agents .agent').forEach(el=>{
+  const name=el.querySelector('b').textContent; const key=map[name]; if(!key||!u.agents[key])return;
+  const d=u.agents[key]; const usage=el.querySelector('.usage');
+  if(d.remaining_percent!==null&&d.remaining_percent!==undefined){
+   usage.textContent='남은 사용량 '+d.remaining_percent+'%'+(d.reset_at?' · 리셋 '+d.reset_at:'')+(u.updated_at?' · 보고 '+u.updated_at:'');
+  }else if(d.note){usage.textContent=usage.textContent+' · '+d.note;}
+ });
+}).catch(()=>{});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
