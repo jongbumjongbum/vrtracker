@@ -182,17 +182,17 @@ const AGENTS=[
  remain:80,usage:'무료 주간 한도 20% 사용 · 리셋 2026-12-26 02:29 · 추가 토큰 0% 사용'},
 {char:'pickle',name:'피클',role:'대장 — 브라우저·메일·허브·검수',badge:'가동 중 · 공백 주관',cls:'ok',
  chips:['브라우저','메일','허브','검수'],now:'공백 구간 주관, 브라우저·메일 작업과 검수',
- remain:null,usage:'피클 계정·설정 접근 권한이 없어 % 확인 불가 — 피클 본인이 알려줘야 합니다 (가동 중)'},
+ remain:null,usage:'매일 리셋 · 실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고'},
 {char:'duet',name:'듀엣',role:'대장 · 클라우드 작업 + 맥미니 직통 · 캐릭터 없이 로고만',badge:'별도 크레딧 가동',cls:'ok',
  chips:['클라우드','맥미니 직통'],now:'별도 크레딧으로 공백 구간 작업 주관',
- remain:null,usage:'별도 크레딧 · 이번 주 사용액 $366 · 잔액·상한 자기 보고 대기'},
+ remain:null,usage:'별도 크레딧 · 이번 주 사용액 $366 · 실시간 보고 대기 — 작업마다, 작업 중 5분마다'},
 {char:'grok',name:'그록',role:'독립 반박 검토 · 공식 마스코트 없음',badge:'대기',cls:'wait',
- chips:['반박 검토'],now:'검토 요청 대기',remain:null,usage:'사용량 조회 경로 없음 — xAI 계정 접근 없음'},
+ chips:['반박 검토'],now:'검토 요청 대기',remain:null,usage:'실시간 보고 대기 — 작업마다, 작업 중 5분마다 xAI 사용량 보고'},
 {char:'clawd',name:'맥미니 클로드',role:'맥 루틴·홈페이지·콘텐츠 · 클로드(Clawd) 별도',badge:'한도 소진 · 12/20 17:00 리셋',cls:'bad',
  chips:['홈페이지','콘텐츠','맥 루틴'],now:'주간 한도 소진, 리셋 후 자동 재개',
  remain:0,usage:'주간 한도 소진 · 리셋 12/20 17:00'},
 {char:'dots',name:'내 종(닷츠)',role:'오픈AI 개인 비서 · 흰 털 구름 · 코덱스와 별개',badge:'대기',cls:'wait',
- chips:['개인 비서'],now:'합류·자기 보고 대기',remain:null,usage:'사용량 자기 보고 대기 — 내 종이 알려주면 여기에 뜹니다'},
+ chips:['개인 비서'],now:'합류·자기 보고 대기',remain:null,usage:'실시간 보고 대기 — 작업마다, 작업 중 5분마다 보고'},
 {char:'codex',name:'맥미니 코덱스',role:'코드·API·인프라 · 파란 구름 로봇 · 닷츠와 별개',badge:'한도 0% · 12/22(화) 08:45 리셋',cls:'bad',
  chips:['코드','API','인프라'],now:'주간 한도 0%, 리셋 후 큐 자동 착수',
  remain:0,usage:'크레딧 0 · 리셋 12/22(화) 08:45'},
@@ -301,7 +301,15 @@ async function loadUsage(){
    const key=USAGE_MAP[el.dataset.name]; if(!key||!u.agents||!u.agents[key])return;
    const d=u.agents[key]; const usage=el.querySelector('.usage');
    if(d.measured_at&&(!latest||d.measured_at>latest))latest=d.measured_at;
-   const meta=[d.reset_at?'리셋 '+fmtTime(d.reset_at):'',d.measured_at?'측정 '+fmtTime(d.measured_at):'',d.source||'',d.note||''].filter(Boolean).join(' · ');
+   let hb='';
+   if(['pickle','naejong_dots','duet','grok'].includes(key)){
+    const nextReset=d.reset_at?new Date(d.reset_at):null;
+    const mins=nextReset?Math.max(0,Math.round((nextReset-new Date())/60000)):'';
+    hb=(key==='pickle'?'매일 리셋':'실시간 보고')+(nextReset?' · 다음 리셋 '+fmtTime(d.reset_at)+(key==='pickle'&&!d.reset_at_confirmed?' (자정 기준, 확정 대기)':'')+' · '+Math.floor(mins/60)+'시간 '+(mins%60)+'분 남음':'')
+      +(d.last_heartbeat_at?' · 마지막 하트비트 '+fmtTime(d.last_heartbeat_at)+' ('+Math.max(0,Math.round((new Date()-new Date(d.last_heartbeat_at))/60000))+'분 전'+(Math.round((new Date()-new Date(d.last_heartbeat_at))/60000)>10?' · 보고 지연':'')+')':' · 하트비트 대기')
+      +(d.heartbeat_status?' · '+d.heartbeat_status:'');
+   }
+   const meta=[hb,d.reset_at&&!['pickle','naejong_dots','duet','grok'].includes(key)?'리셋 '+fmtTime(d.reset_at):'',d.measured_at?'측정 '+fmtTime(d.measured_at):'',d.source||'',d.note||''].filter(Boolean).join(' · ');
    if(d.remaining_percent!==null&&d.remaining_percent!==undefined){
     usage.innerHTML='남은 사용량 <b>남은 '+d.remaining_percent+'%</b><br>'+meta;
     let m=el.querySelector('.meter');
@@ -313,14 +321,14 @@ async function loadUsage(){
    }
   });
   const el=document.getElementById('usage-updated');
-  if(el)el.textContent='사용량 실시간 연동 · 마지막 측정 '+(latest?fmtTime(latest):fmtTime(u.updated_at))+' · 방금 불러옴 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' · 60초마다 자동 새로고침';
+  if(el)el.textContent='사용량 실시간 연동 · 마지막 측정 '+(latest?fmtTime(latest):fmtTime(u.updated_at))+' · 방금 불러옴 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' · 15초마다 자동 새로고침';
  }catch(e){
   const el=document.getElementById('usage-updated');
-  if(el)el.textContent='사용량 불러오기 실패 — 60초 뒤 다시 시도합니다';
+  if(el)el.textContent='사용량 불러오기 실패 — 15초 뒤 다시 시도합니다';
  }
 }
 loadUsage();
-setInterval(loadUsage,60000);
+setInterval(loadUsage,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadUsage();});
 window.addEventListener('focus',loadUsage);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}

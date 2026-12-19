@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19T18:12:00+09:00",
- "refresh_interval_seconds": 60,
+ "updated_at": "2026-12-19T18:20:00+09:00",
+ "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
    "remaining_percent": 80,
@@ -11,24 +11,35 @@
   },
   "pickle": {
    "remaining_percent": null,
-   "reset_at": null,
+   "reset_at": "2026-12-20T00:00:00+09:00",
    "measured_at": "2026-12-19T17:46:39+09:00",
    "source": "피클 자기 보고 (#483 코멘트 7864112832)",
-   "note": "피클 내부에서 조회 불가, 원장님 앱 화면에서만 확인 가능 — 수치 캡처 주시면 즉시 반영"
+   "note": "매일 리셋 · 다음 리셋 12/20 00:00 (자정 기준, 피클 보고로 확정) · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 · %는 피클 내부 조회 불가라 원장님 앱 화면 수치 캡처가 오면 즉시 반영, 하트비트는 피클이 직접 보고 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "reset_cycle": "daily",
+   "reset_at_confirmed": false,
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
   },
   "duet": {
    "remaining_percent": null,
    "reset_at": null,
    "measured_at": "2026-12-19T16:36:00+09:00",
    "source": "듀엣 설정 조회 (의견 파일)",
-   "note": "별도 크레딧 가동 · 이번 주 사용액 $366 · 잔액·상한 자기 보고 대기"
+   "note": "별도 크레딧 가동 · 이번 주 사용액 $366 · 잔액·상한 자기 보고 대기 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
   },
   "grok": {
    "remaining_percent": null,
    "reset_at": null,
    "measured_at": "2026-12-19T18:12:00+09:00",
    "source": "조회 경로 없음",
-   "note": "xAI 계정 접근 없음 — 자기 보고 대기"
+   "note": "xAI 계정 접근 없음 — 자기 보고 대기 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
   },
   "claude": {
    "remaining_percent": 0,
@@ -42,7 +53,10 @@
    "reset_at": null,
    "measured_at": "2026-12-19T18:12:00+09:00",
    "source": "자기 보고 대기",
-   "note": "내 종(닷츠) 자기 보고 대기 — 알려주면 여기에 뜹니다"
+   "note": "내 종(닷츠) 자기 보고 대기 — 알려주면 여기에 뜹니다 · 실시간 보고: 작업 시작·종료마다 + 작업 중 5분마다 + 남은 20% 이하 즉시 + 리셋 직후 (하루 두 번 보고 폐지)",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고 대기 — 작업 시작·종료마다, 작업 중 5분마다 보고"
   },
   "codex": {
    "remaining_percent": 0,
