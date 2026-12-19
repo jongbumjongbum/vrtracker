@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-20T00:28:03+09:00",
+ "updated_at": "2026-12-20T01:43:43+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
-   "remaining_percent": 72,
+   "remaining_percent": 71,
    "reset_at": "2026-12-26T02:29:00+09:00",
-   "measured_at": "2026-12-20T00:28:03+09:00",
+   "measured_at": "2026-12-20T01:43:43+09:00",
    "source": "Muse 구독 상태 조회 실측",
-   "note": "주간 한도 28% 사용"
+   "note": "주간 한도 29% 사용"
   },
   "pickle": {
    "remaining_percent": null,
