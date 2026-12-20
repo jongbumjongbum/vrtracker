@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-20T14:18:42+09:00",
+ "updated_at": "2026-12-20T14:30:40+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
    "remaining_percent": 61,
    "reset_at": "2026-12-26T02:29:00+09:00",
-   "measured_at": "2026-12-20T14:18:42+09:00",
+   "measured_at": "2026-12-20T14:30:40+09:00",
    "source": "Muse 구독 상태 조회 실측",
    "note": "주간 한도 39% 사용"
   },
@@ -59,11 +59,11 @@
    "heartbeat_status": "실시간 보고"
   },
   "codex": {
-   "remaining_percent": 0,
-   "reset_at": "2026-12-22T08:45:00+09:00",
-   "measured_at": "2026-12-19T11:27:00+09:00",
-   "source": "원장님 폰 앱 확인",
-   "note": "주간 한도 0%"
+   "remaining_percent": 96,
+   "reset_at": "2026-12-27T07:30:10+09:00",
+   "measured_at": "2026-12-20T14:18:34+09:00",
+   "source": "코덱스 자기 실측 account/rateLimits/read (#483 코멘트 7881065828)",
+   "note": "주간 한도 4% 사용"
   },
   "agy": {
    "remaining_percent": 51,
