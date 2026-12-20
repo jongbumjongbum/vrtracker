@@ -1,76 +1,76 @@
 {
-  "updated_at": "2026-12-20T17:30:11+09:00",
-  "refresh_interval_seconds": 15,
-  "agents": {
-    "muse": {
-      "remaining_percent": 56,
-      "reset_at": "2026-12-26T02:29:00+09:00",
-      "measured_at": "2026-12-20T17:28:36+09:00",
-      "source": "Muse 구독 상태 조회 실측",
-      "note": "주간 한도 44% 사용"
-    },
-    "pickle": {
-      "remaining_percent": null,
-      "reset_at": "2026-12-21T04:00:00+09:00",
-      "measured_at": "2026-12-20T17:12:00+09:00",
-      "source": "맥미니 SSH 실측 (공식 앱 1.1.10 실행 중, 화면 잠금, 세션 파일 없음)",
-      "note": "% 미확인 · 맥미니 화면 잠금 해제 후 카카오/패스키 로그인 1단계 남음",
-      "reset_cycle": "daily",
-      "reset_at_confirmed": true,
-      "report_interval_seconds": 300,
-      "last_heartbeat_at": "2026-12-20T14:11:00+09:00",
-      "heartbeat_status": "#478 대장 결정 게시(3분 폴링 유지) 및 대기 중"
-    },
-    "duet": {
-      "remaining_percent": 26.8,
-      "reset_at": null,
-      "measured_at": "2026-12-19T16:36:00+09:00",
-      "source": "듀엣 설정 조회 $366 사용 / 주 $500 크레딧 기준 계산",
-      "note": "주 $500 중 $366 사용",
-      "report_interval_seconds": 300,
-      "last_heartbeat_at": null,
-      "heartbeat_status": "실시간 보고"
-    },
-    "grok": {
-      "remaining_percent": null,
-      "reset_at": null,
-      "measured_at": "2026-12-20T17:14:00+09:00",
-      "source": "맥미니 레거시 CLI 1.0.116 디바이스 코드 재발급, 승인 대기 중",
-      "note": "% 미확인 · 원장 승인 링크 전달됨",
-      "report_interval_seconds": 300,
-      "last_heartbeat_at": null,
-      "heartbeat_status": "실시간 보고"
-    },
-    "claude": {
-      "remaining_percent": null,
-      "reset_at": null,
-      "measured_at": "2026-12-20T17:12:00+09:00",
-      "source": "리셋 17:00 경과 · 맥미니 SSH 키체인 잠금으로 직접 실측 불가, #483 자기보고 지시 게시",
-      "note": "리셋 완료 · 첫 실측 보고 대기"
-    },
-    "naejong_dots": {
-      "remaining_percent": null,
-      "reset_at": null,
-      "measured_at": "2026-12-19T18:25:00+09:00",
-      "source": "OpenAI 도움말 조사",
-      "note": "% 미확인 · 자체 % 화면 없음",
-      "report_interval_seconds": 300,
-      "last_heartbeat_at": null,
-      "heartbeat_status": "실시간 보고"
-    },
-    "codex": {
-      "remaining_percent": 82,
-      "reset_at": "2026-12-27T07:30:10+09:00",
-      "measured_at": "2026-12-20T17:30:11+09:00",
-      "source": "코덱스 종료 자기 실측 account/rateLimits/read (#483)",
-      "note": "주간 한도 18% 사용"
-    },
-    "agy": {
-      "remaining_percent": 51,
-      "reset_at": "2026-12-27T13:46:57+09:00",
-      "measured_at": "2026-12-20T14:10:10+09:00",
-      "source": "agy usage 실측",
-      "note": "주간 한도 51% 남음 · 시범 3/3 통과"
-    }
+ "updated_at": "2026-12-20T17:32:52+09:00",
+ "refresh_interval_seconds": 15,
+ "agents": {
+  "muse": {
+   "remaining_percent": 55,
+   "reset_at": "2026-12-26T02:29:00+09:00",
+   "measured_at": "2026-12-20T17:32:52+09:00",
+   "source": "Muse 구독 상태 조회 실측",
+   "note": "주간 한도 45% 사용"
+  },
+  "pickle": {
+   "remaining_percent": null,
+   "reset_at": "2026-12-21T04:00:00+09:00",
+   "measured_at": "2026-12-20T17:35:00+09:00",
+   "source": "SSH 실측 17:35 · 맥미니 공식 앱 1.1.10 로그인 화면(화면 잠금, 세션·키체인 항목 없음) · 원장실 PC PickleWindows 실행 중(app_key/key_ticket 있으나 세션 파일 없음) · 맥북 피클 없음",
+   "note": "% 미확인 · 남은 1단계: 원장님 폰 피클 앱으로 데스크톱 QR 승인(또는 맥미니 잠금 해제 후 로그인). 비공식 교환은 app_proof_required로 차단됨",
+   "reset_cycle": "daily",
+   "reset_at_confirmed": true,
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": "2026-12-20T14:11:00+09:00",
+   "heartbeat_status": "#478 대장 결정 게시(3분 폴링 유지) 및 대기 중"
+  },
+  "duet": {
+   "remaining_percent": 26.8,
+   "reset_at": null,
+   "measured_at": "2026-12-19T16:36:00+09:00",
+   "source": "듀엣 설정 조회 $366 사용 / 주 $500 크레딧 기준 계산",
+   "note": "주 $500 중 $366 사용",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고"
+  },
+  "grok": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-20T17:14:00+09:00",
+   "source": "맥미니 레거시 CLI 1.0.116 디바이스 코드 재발급, 승인 대기 중",
+   "note": "% 미확인 · 원장 승인 링크 전달됨",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고"
+  },
+  "claude": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-20T17:12:00+09:00",
+   "source": "리셋 17:00 경과 · 맥미니 SSH 키체인 잠금으로 직접 실측 불가, #483 자기보고 지시 게시",
+   "note": "리셋 완료 · 첫 실측 보고 대기"
+  },
+  "naejong_dots": {
+   "remaining_percent": null,
+   "reset_at": null,
+   "measured_at": "2026-12-19T18:25:00+09:00",
+   "source": "OpenAI 도움말 조사",
+   "note": "% 미확인 · 자체 % 화면 없음",
+   "report_interval_seconds": 300,
+   "last_heartbeat_at": null,
+   "heartbeat_status": "실시간 보고"
+  },
+  "codex": {
+   "remaining_percent": 85,
+   "reset_at": "2026-12-27T07:30:10+09:00",
+   "measured_at": "2026-12-20T17:21:10+09:00",
+   "source": "코덱스 자기 실측 account/rateLimits/read (#483 코멘트 7883292124)",
+   "note": "주간 한도 15% 사용"
+  },
+  "agy": {
+   "remaining_percent": 51,
+   "reset_at": "2026-12-27T13:46:57+09:00",
+   "measured_at": "2026-12-20T14:10:10+09:00",
+   "source": "agy usage 실측",
+   "note": "주간 한도 51% 남음 · 시범 3/3 통과"
   }
+ }
 }
