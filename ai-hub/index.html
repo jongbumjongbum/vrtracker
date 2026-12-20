@@ -255,6 +255,8 @@ document.querySelectorAll('#urg button').forEach(b=>b.onclick=()=>{
 
 const CLAUDE_OK=()=>new Date()>new Date('2026-12-20T17:00:00+09:00');
 const CODEX_OK=()=>true; /* 2026-12-20 실측 남은 96% */
+function remainOf(key){const u=window.__usage;if(!u||!u.agents||!u.agents[key])return null;
+ const v=u.agents[key].remaining_percent;return (v===null||v===undefined)?null:v;}
 function allocate(text){
  const t=text.toLowerCase();
  const coding=/코드|버그|api|개발|스크립트|서버|배포|자동화|코딩/.test(t);
@@ -262,12 +264,18 @@ function allocate(text){
  const content=/홈페이지|칼럼|콘텐츠|인스타|릴스|기획|글/.test(t);
  if(mail&&!coding)return{owner:'피클',char:'pickle',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능 (피클 가동 중)'};
  if(coding){
-   if(CODEX_OK())return{owner:'맥미니 코덱스',char:'codex',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능'};
-   if(urg==='긴급')return{owner:'agy (Muse 컴퓨터)',char:'agy',reviewer:'Muse',label:'agent:codex',state:'긴급이라 agy가 Muse 컴퓨터에서 즉시 착수, 코덱스 리셋 후 인계'};
-   return{owner:'agy (Muse 컴퓨터)',char:'agy',reviewer:'Muse',label:'agent:codex',state:'agy가 즉시 착수 (남은 쿼터 확인 후 배정)'};
+   const cx=remainOf('codex'),ag=remainOf('agy');
+   if(cx===null||cx>20)return{owner:'맥미니 코덱스',char:'codex',reviewer:'Muse',label:'agent:codex',
+     state:'전문분야(코드·API) + 코덱스 남은 사용량 '+(cx===null?'확인 중':cx+'%')+'라 즉시 착수'};
+   if(ag===null||ag>20)return{owner:'agy (Muse 컴퓨터)',char:'agy',reviewer:'Muse',label:'agent:codex',
+     state:'코덱스 남은 '+cx+'%(20% 이하 배정 금지)라 agy(남은 '+(ag===null?'확인 중':ag+'%')+')가 즉시 착수'};
+   return{owner:'듀엣',char:'duet',reviewer:'Muse',label:'agent:codex',
+     state:'코덱스·agy 모두 20% 이하라 듀엣이 착수'};
  }
  if(content){
-   if(CLAUDE_OK())return{owner:'맥미니 클로드',char:'clawd',reviewer:'피클',label:'agent:claude',state:'즉시 착수 가능'};
+   const cl=remainOf('claude');
+   if(CLAUDE_OK()&&(cl===null||cl>20))return{owner:'맥미니 클로드',char:'clawd',reviewer:'피클',label:'agent:claude',
+     state:'전문분야(홈페이지·콘텐츠) + 클로드 남은 사용량 '+(cl===null?'리셋 완료·재실측 중':cl+'%')+'라 즉시 착수'};
    return{owner:'Muse (직접 기획 대체)',char:'jolly',reviewer:'피클',label:'agent:claude',state:'클로드 한도 구간이라 Muse가 기획부터 착수, 12/20 17:00 후 인계'};
  }
  return{owner:'Muse',char:'jolly',reviewer:'피클',label:'agent:codex',state:'즉시 착수 가능'};
@@ -297,6 +305,7 @@ function render(){
  <div class="qitem"><div class="qhead">${ava(it.char||'jolly')}
  <b>${it.text.replace(/</g,'&lt;')}</b></div>
  <div class="meta">담당 ${it.owner} · 검수 ${it.reviewer} · 긴급도 ${it.urg}<br>${it.state} · ${it.at}</div>
+ ${it.issue_number?`<div class="meta" id="issue-status-${it.issue_number}">발주 #${it.issue_number} · 상태 확인 중…</div>`:''}
  <div class="row"><a class="btn" href="${issueURL(it)}" target="_blank" rel="noopener">agent-hq에 발주 등록</a>
  <button onclick="copyBody(${i})">발주서 복사</button>
  <button onclick="done(${i})">완료로 지우기</button></div></div>`).join('')
@@ -329,6 +338,8 @@ document.getElementById('go').onclick=()=>{
   <p class="warn" style="color:var(--mut)">버튼을 누르면 GitHub 발주서가 채워진 채로 열립니다. 로그인 후 등록만 누르시면 실제 일감이 됩니다.</p>`;
  tryAutoDeliver(item).then(res=>{
   const row=document.getElementById('auto-row');if(!row||!res)return;
+  if(res.issue_number){const q=load();const it=q.find(x=>x.at===item.at&&x.text===item.text);
+   if(it){it.issue_number=res.issue_number;it.issue_url=res.issue_url;save(q);render();pollIssues();}}
   row.innerHTML='<span class="badge ok">● 자동 전달 완료'+(res.issue_url?' · <a href="'+res.issue_url+'" target="_blank" rel="noopener">발주 이슈 열기</a>':'')+'</span>';
  }).catch(()=>{const row=document.getElementById('auto-row');
   if(row)row.innerHTML='<span class="badge wait">자동 전달 실패 — 아래 발주 등록 버튼으로 등록해 주세요</span>';});
@@ -364,13 +375,38 @@ if(pg)pg.onclick=async()=>{
   const d=await r.json(); if(d.token)localStorage.setItem(TK,d.token);
   alert('자동 전달이 켜졌습니다. 다음 명령부터 버튼 없이 발주됩니다.');
  }catch(e){alert('코드가 맞지 않거나 만료됐습니다. 새 코드를 받아 주세요.');}};
+
+async function pollIssues(){
+ const q=load().filter(it=>it.issue_number);
+ if(!q.length)return;
+ const base=localStorage.getItem(BK)||'https://ai-hub-backend.reply-tool.workers.dev';
+ const tok=localStorage.getItem(TK);
+ for(const it of q){
+  const el=document.getElementById('issue-status-'+it.issue_number);
+  if(!el)continue;
+  try{
+   const r=await fetch(base.replace(/\/$/,'')+'/api/issue/'+it.issue_number,
+    {credentials:'include',headers:tok?{'Authorization':'Bearer '+tok}:{}});
+   if(!r.ok)throw 0;
+   const d=await r.json();
+   const fmt=iso=>iso?new Date(iso).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
+   el.innerHTML='발주 #'+d.number+' · '+(d.state==='closed'
+     ?'<b>완료</b> '+fmt(d.closed_at)
+     :(d.heartbeat_at?'<b>착수 하트비트</b> '+fmt(d.heartbeat_at)+' · 진행 중':'발주됨 · 착수 대기'))
+     +' · 댓글 '+d.comments+'건'
+     +(d.last_comment_excerpt?'<br>최근: '+d.last_comment_excerpt.replace(/</g,'&lt;'):'');
+  }catch(e){el.textContent='발주 #'+it.issue_number+' · 상태 확인 실패 (인증 연결 확인)';}
+ }
+}
+setInterval(pollIssues,30000);
+pollIssues();
 const USAGE_MAP={'Muse (졸리)':'muse','피클':'pickle','듀엣':'duet','그록':'grok','맥미니 클로드':'claude','내 종(닷츠)':'naejong_dots','맥미니 코덱스':'codex','agy (제미나이)':'agy'};
 function fmtTime(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return iso;
  return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}
 async function loadUsage(){
  try{
   const r=await fetch('usage.json?t='+Date.now(),{cache:'no-store'});
-  const u=await r.json();
+  const u=await r.json(); window.__usage=u;
   let latest=null;
   document.querySelectorAll('#agents .agent').forEach(el=>{
    const key=USAGE_MAP[el.dataset.name]; if(!key||!u.agents||!u.agents[key])return;
