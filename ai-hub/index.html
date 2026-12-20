@@ -111,14 +111,14 @@ section{scroll-margin-top:16px}
 <div class="sub" id="usage-updated">사용량 실시간 연동 중… 앱을 열 때마다, 그리고 60초마다 최신 수치를 다시 불러옵니다</div>
 
 <section class="grid" id="stats">
-<div class="stat"><div class="num">31</div><div class="lab">열린 이슈</div></div>
-<div class="stat"><div class="num">19</div><div class="lab">막힌 이슈</div></div>
-<div class="stat"><div class="num">21</div><div class="lab">우선순위 높음</div></div>
+<div class="stat"><div class="num">38</div><div class="lab">열린 이슈</div></div>
+<div class="stat"><div class="num">25</div><div class="lab">막힌 이슈</div></div>
+<div class="stat"><div class="num">23</div><div class="lab">우선순위 높음</div></div>
 <div class="stat"><div class="num">0</div><div class="lab">담당 라벨 누락</div></div>
 <div class="stat"><div class="num" id="cd-claude">-</div><div class="lab">클로드 리셋<br>12/20 17:00</div></div>
 <div class="stat"><div class="num" id="cd-codex">-</div><div class="lab">코덱스 리셋<br>12/22(화) 08:45</div></div>
 </section>
-<p class="small">워커 하트비트 11:05 이후 없음 — 클로드·코덱스 동시 한도 소진 구간입니다. 공백 주관은 듀엣·피클·Muse가 나눠 맡습니다.</p>
+<p class="small">2026-12-20 14:06 실측 · 클로드·코덱스 동시 한도 소진 구간입니다. 공백 주관은 듀엣·피클·Muse·agy가 나눠 맡습니다.</p>
 
 <section id="cmd-sec">
 <h2>명령 내리기 <span class="tag">한 줄이면 배분 끝</span></h2>
@@ -129,13 +129,17 @@ section{scroll-margin-top:16px}
 <button data-u="긴급">긴급</button><button data-u="보통" class="on">보통</button><button data-u="낮음">낮음</button>
 </div>
 <div class="row"><button class="primary" id="go">명령 내리기</button></div>
+<details style="margin-top:10px"><summary style="font-weight:800;cursor:pointer">자동 전달 백엔드 연결</summary>
+<p class="warn" style="color:var(--mut)">인증 백엔드 주소가 연결되면 명령이 버튼 없이 바로 발주됩니다. 지금은 주소가 없어 발주 등록 버튼 방식입니다.</p>
+<input id="backend" placeholder="https://… (백엔드 주소)" style="width:100%;padding:10px;border-radius:10px">
+<div class="row"><button id="backend-save">백엔드 주소 저장</button></div></details>
 <div id="result"></div>
 </div>
 </section>
 
 <section id="queue-sec">
 <h2>명령 큐 <span class="tag" id="qcount"></span></h2>
-<div id="queue"></div>
+<div class="row"><button onclick="exportQueue()">큐 내보내기 (기기 동기화)</button><button onclick="importQueue()">큐 가져오기</button></div><div id="queue"></div>
 </section>
 
 <section id="agents-sec">
@@ -153,7 +157,7 @@ section{scroll-margin-top:16px}
 <div class="card" style="font-size:13.5px;line-height:1.8;font-weight:600">
 장부: agent-hq 이슈가 발주 장부입니다.<br>
 전달: 웹훅 즉시 깨우기 + 듀엣→맥미니 세션 직통, emma는 보조 채널.<br>
-대체 순서: 클로드↔코덱스 → 듀엣·피클·Muse → agy 검토.<br>
+대체 순서: 클로드↔코덱스 → 듀엣·피클·Muse·agy(Muse 컴퓨터, 시범 3/3 통과).<br>
 관제: AI가 아닌 스크립트 하트비트 감시(15분 의심·30분 정지).<br>
 검증: 완료 조건 고정, 작성자≠검수자, 이슈 만든 대장이 PASS 책임.<br><br>
 아이폰: Safari 공유 → 홈 화면에 추가 · 맥북: Chrome 설치 아이콘 또는 Safari Dock에 추가
@@ -191,16 +195,19 @@ const AGENTS=[
 {char:'clawd',name:'맥미니 클로드',role:'맥 루틴·홈페이지·콘텐츠 · 클로드(Clawd) 별도',badge:'한도 소진 · 12/20 17:00 리셋',cls:'bad',
  chips:['홈페이지','콘텐츠','맥 루틴'],now:'주간 한도 소진, 리셋 후 자동 재개',
  remain:0,usage:'리셋 12/20 17:00'},
-{char:'dots',name:'내 종(닷츠)',role:'오픈AI 개인 비서 · 흰 털 구름 · 코덱스와 별개',badge:'합류 완료',cls:'ok',
- chips:['개인 비서'],now:'공동 대장 · ChatGPT에서 요청 가능',remain:null,usage:'% 미확인 · 자체 % 화면 없음'},
+{char:'dots',name:'내 종(닷츠)',role:'오픈AI 개인 비서 · 흰 털 구름 · 코덱스와 별개',badge:'대기',cls:'wait',
+ chips:['개인 비서'],now:'합류 대기',remain:null,usage:'% 미확인 · 자체 % 화면 없음'},
 {char:'codex',name:'맥미니 코덱스',role:'코드·API·인프라 · 파란 구름 로봇 · 닷츠와 별개',badge:'한도 0% · 12/22(화) 08:45 리셋',cls:'bad',
  chips:['코드','API','인프라'],now:'주간 한도 0%, 리셋 후 큐 자동 착수',
  remain:0,usage:'리셋 12/22(화) 08:45'},
+{char:'agy',name:'agy (제미나이)',role:'Muse 컴퓨터 안 실행기 · 코딩·분석·반박 검수',badge:'가동 중 · 시범 3/3 통과',cls:'ok',
+ chips:['코딩','분석','반박 검수'],now:'맥미니 한도 구간 대체 실행 (시범 완료 3/3·재작업 0)',
+ remain:51,usage:'리셋 12/27 13:46'},
 {char:'obsidian',name:'옵시디언 볼트',role:'공유 두뇌 기록',badge:'피클 기록 시험 대기',cls:'wait',
  chips:['기록'],now:'공유 두뇌 기록 저장',remain:null,usage:'사용량 해당 없음'},
 {char:'emma',name:'emma',role:'비서 간 전달 채널',badge:'서버 가동 · 가입 끝단 막힘',cls:'wait',
  chips:['전달 채널'],now:'서버 가동, Muse 가입 끝단 막힘',remain:null,usage:'사용량 해당 없음'}];
-const BADGE_CHAR={grok:'𝕏',obsidian:'◆',emma:'…'};
+const BADGE_CHAR={grok:'𝕏',obsidian:'◆',emma:'…',agy:'✦'};
 function ava(char){
  if(BADGE_CHAR[char])return `<div class="ava ava-badge ava-${char}">${BADGE_CHAR[char]}</div>`;
  return `<div class="ava ava-${char}" role="img" aria-label="${char} 캐릭터"></div>`;
@@ -243,8 +250,8 @@ function allocate(text){
  if(mail&&!coding)return{owner:'피클',char:'pickle',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능 (피클 가동 중)'};
  if(coding){
    if(CODEX_OK())return{owner:'맥미니 코덱스',char:'codex',reviewer:'Muse',label:'agent:codex',state:'즉시 착수 가능'};
-   if(urg==='긴급')return{owner:'듀엣 (클라우드 대체)',char:'duet',reviewer:'Muse',label:'agent:codex',state:'긴급이라 듀엣이 먼저 착수, 코덱스 리셋 후 인계'};
-   return{owner:'맥미니 코덱스',char:'codex',reviewer:'Muse',label:'agent:codex',state:'큐 대기 · 12/22(화) 08:45 리셋 후 자동 착수'};
+   if(urg==='긴급')return{owner:'agy (Muse 컴퓨터)',char:'agy',reviewer:'Muse',label:'agent:codex',state:'긴급이라 agy가 Muse 컴퓨터에서 즉시 착수, 코덱스 리셋 후 인계'};
+   return{owner:'agy (Muse 컴퓨터)',char:'agy',reviewer:'Muse',label:'agent:codex',state:'코덱스 한도 구간이라 agy가 즉시 착수 (남은 쿼터 확인 후 배정)'};
  }
  if(content){
    if(CLAUDE_OK())return{owner:'맥미니 클로드',char:'clawd',reviewer:'피클',label:'agent:claude',state:'즉시 착수 가능'};
@@ -255,12 +262,18 @@ function allocate(text){
 const KEY='ai-hub-queue-v1';
 const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
 const save=q=>localStorage.setItem(KEY,JSON.stringify(q));
+function issueBody(item){
+ return ['## 목표',item.text,'','## 역할·모델 지정','- 담당: '+item.owner,'- 검수자: '+item.reviewer+' (작성자와 모델 계열 분리)',
+ '- 긴급도: '+item.urg,'- 상태: '+item.state,'','## 컨텍스트 팩','- 관련 파일·이슈·볼트 경로를 착수 전에 첨부',
+ '','## 실행 장소','- 맥미니 / Muse 컴퓨터 agy / 듀엣 중 담당 기준','- 쿼터 풀 잔량 확인 (남은 20% 이하 배정 금지, 원장 명시 수량 우선)',
+ '','## 완료 조건','- 착수 하트비트와 완료 증빙을 이 이슈에 게시',
+ '- 작성자와 검수자를 분리하고, 이슈 만든 대장이 PASS 판정','',
+ '## 구조화 반환','- 산출물 / 근거 / 미확인 / 다음 할 일','',
+ '## 금지','- 개인정보·자격정보를 이슈에 남기지 않기','- 멈춤 금지: 막히면 대체 경로로 이어가기'].join('\n');
+}
 function issueURL(item){
  const title='[명령] '+item.text.slice(0,60);
- const body=['## 목표',item.text,'','## 배분','- 담당: '+item.owner,'- 검수자: '+item.reviewer,
- '- 긴급도: '+item.urg,'- 상태: '+item.state,'','## 완료 조건','- 착수 하트비트와 완료 증빙을 이 이슈에 게시',
- '- 작성자와 검수자를 분리하고, 이슈 만든 대장이 PASS 판정','',
- '## 금지','- 개인정보·자격정보를 이슈에 남기지 않기','- 멈춤 금지: 막히면 대체 경로로 이어가기'].join('\n');
+ const body=issueBody(item);
  return 'https://github.com/jongbumjongbum/agent-hq/issues/new?title='+encodeURIComponent(title)
   +'&body='+encodeURIComponent(body)+'&labels='+encodeURIComponent(item.label+',priority:high');
 }
@@ -272,10 +285,23 @@ function render(){
  <b>${it.text.replace(/</g,'&lt;')}</b></div>
  <div class="meta">담당 ${it.owner} · 검수 ${it.reviewer} · 긴급도 ${it.urg}<br>${it.state} · ${it.at}</div>
  <div class="row"><a class="btn" href="${issueURL(it)}" target="_blank" rel="noopener">agent-hq에 발주 등록</a>
+ <button onclick="copyBody(${i})">발주서 복사</button>
  <button onclick="done(${i})">완료로 지우기</button></div></div>`).join('')
  :'<div class="card" style="font-weight:700">아직 명령이 없습니다. 위 콘솔에서 첫 명령을 내려 보세요.</div>';
 }
 function done(i){const q=load();q.splice(i,1);save(q);render();}
+async function copyBody(i){const it=load()[i];if(!it)return;
+ try{await navigator.clipboard.writeText('[명령] '+it.text+'\n\n'+issueBody(it));alert('발주서를 복사했습니다.');}
+ catch(e){prompt('아래 발주서를 복사하세요.',issueBody(it));}}
+function exportQueue(){const q=load();if(!q.length){alert('큐가 비어 있습니다.');return}
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify(q))));
+ (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject())
+ .then(()=>alert('큐 동기화 코드를 복사했습니다. 다른 기기에서 가져오기에 붙여넣으세요.'))
+ .catch(()=>prompt('큐 동기화 코드를 복사하세요.',code));}
+function importQueue(){const code=prompt('다른 기기에서 복사한 큐 동기화 코드를 붙여넣으세요.');if(!code)return;
+ try{const q=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  if(!Array.isArray(q))throw 0;save(q);render();alert('큐 '+q.length+'건을 가져왔습니다.');}
+ catch(e){alert('코드를 읽지 못했습니다. 다시 복사해 주세요.');}}
 document.getElementById('go').onclick=()=>{
  const text=document.getElementById('cmd').value.trim();
  if(!text){alert('명령 내용을 입력해 주세요.');return}
@@ -285,11 +311,32 @@ document.getElementById('go').onclick=()=>{
  document.getElementById('cmd').value='';
  document.getElementById('result').innerHTML=
  `<div class="result-ok">배분 완료: 담당 ${a.owner} · 검수 ${a.reviewer}<br>${a.state}</div>
+  <div class="row" id="auto-row"></div>
   <div class="row"><a class="btn" href="${issueURL(item)}" target="_blank" rel="noopener">지금 agent-hq에 발주 등록하기</a></div>
   <p class="warn" style="color:var(--mut)">버튼을 누르면 GitHub 발주서가 채워진 채로 열립니다. 로그인 후 등록만 누르시면 실제 일감이 됩니다.</p>`;
+ tryAutoDeliver(item).then(res=>{
+  const row=document.getElementById('auto-row');if(!row||!res)return;
+  row.innerHTML='<span class="badge ok">● 자동 전달 완료'+(res.issue_url?' · <a href="'+res.issue_url+'" target="_blank" rel="noopener">발주 이슈 열기</a>':'')+'</span>';
+ }).catch(()=>{const row=document.getElementById('auto-row');
+  if(row)row.innerHTML='<span class="badge wait">자동 전달 실패 — 아래 발주 등록 버튼으로 등록해 주세요</span>';});
 };
 render();
-const USAGE_MAP={'Muse (졸리)':'muse','피클':'pickle','듀엣':'duet','그록':'grok','맥미니 클로드':'claude','내 종(닷츠)':'naejong_dots','맥미니 코덱스':'codex'};
+const BK='ai-hub-backend-v1';
+const bEl=document.getElementById('backend');if(bEl)bEl.value=localStorage.getItem(BK)||'';
+const bs=document.getElementById('backend-save');
+if(bs)bs.onclick=()=>{const v=bEl.value.trim();
+ if(v&&!/^https:\/\//.test(v)){alert('https 주소만 저장할 수 있습니다.');return}
+ v?localStorage.setItem(BK,v):localStorage.removeItem(BK);
+ alert(v?'백엔드 주소를 저장했습니다. 다음 명령부터 자동 전달을 시도합니다.':'백엔드 연결을 해제했습니다.');};
+async function tryAutoDeliver(item){
+ const base=localStorage.getItem(BK);if(!base)return null;
+ const r=await fetch(base.replace(/\/$/,'')+'/api/command',{method:'POST',credentials:'include',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({title:'[명령] '+item.text.slice(0,60),body:issueBody(item),labels:[item.label,'priority:high']})});
+ if(!r.ok)throw new Error('backend '+r.status);
+ return r.json();
+}
+const USAGE_MAP={'Muse (졸리)':'muse','피클':'pickle','듀엣':'duet','그록':'grok','맥미니 클로드':'claude','내 종(닷츠)':'naejong_dots','맥미니 코덱스':'codex','agy (제미나이)':'agy'};
 function fmtTime(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return iso;
  return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}
 async function loadUsage(){
