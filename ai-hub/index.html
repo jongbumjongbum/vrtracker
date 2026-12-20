@@ -187,8 +187,8 @@ const AGENTS=[
 {char:'duet',name:'듀엣',role:'대장 · 클라우드 작업 + 맥미니 직통 · 캐릭터 없이 로고만',badge:'별도 크레딧 가동',cls:'ok',
  chips:['클라우드','맥미니 직통'],now:'별도 크레딧으로 공백 구간 작업 주관',
  remain:26.8,usage:'주 $500 중 $366 사용'},
-{char:'grok',name:'그록',role:'독립 반박 검토 · 공식 마스코트 없음',badge:'대기',cls:'wait',
- chips:['반박 검토'],now:'검토 요청 대기',remain:null,usage:'% 미확인 · 맥미니 1회 로그인 필요'},
+{char:'grok',name:'그록',role:'독립 반박 검토 · 공식 마스코트 없음',badge:'디바이스 코드 로그인 대기',cls:'wait',
+ chips:['반박 검토'],now:'맥미니 로그인 승인 대기, 승인 후 사용량 수집',remain:null,usage:'% 미확인 · 맥미니 1회 로그인 필요'},
 {char:'clawd',name:'맥미니 클로드',role:'맥 루틴·홈페이지·콘텐츠 · 클로드(Clawd) 별도',badge:'한도 소진 · 12/20 17:00 리셋',cls:'bad',
  chips:['홈페이지','콘텐츠','맥 루틴'],now:'주간 한도 소진, 리셋 후 자동 재개',
  remain:0,usage:'리셋 12/20 17:00'},
@@ -200,10 +200,10 @@ const AGENTS=[
 {char:'agy',name:'agy (제미나이)',role:'Muse 컴퓨터 안 실행기 · 코딩·분석·반박 검수',badge:'가동 중 · 시범 3/3 통과',cls:'ok',
  chips:['코딩','분석','반박 검수'],now:'맥미니 한도 구간 대체 실행 (시범 완료 3/3·재작업 0)',
  remain:51,usage:'리셋 12/27 13:46'},
-{char:'obsidian',name:'옵시디언 볼트',role:'공유 두뇌 기록',badge:'피클 기록 시험 대기',cls:'wait',
- chips:['기록'],now:'공유 두뇌 기록 저장',remain:null,usage:'사용량 해당 없음'},
-{char:'emma',name:'emma',role:'비서 간 전달 채널',badge:'서버 가동 · 가입 끝단 막힘',cls:'wait',
- chips:['전달 채널'],now:'서버 가동, Muse 가입 끝단 막힘',remain:null,usage:'사용량 해당 없음'}];
+{char:'obsidian',name:'옵시디언 볼트',role:'공유 두뇌 기록',badge:'피클 기록 시험 PR 열림',cls:'ok',
+ chips:['기록'],now:'피클 기록 시험 PR 검토·병합 대기',remain:null,usage:'사용량 해당 없음'},
+{char:'emma',name:'emma',role:'비서 간 전달 채널',badge:'서버 가동 · Muse 가입 완료',cls:'ok',
+ chips:['전달 채널'],now:'맥미니 서버 가동, Muse 가입 완료 (2026-12-20)',remain:null,usage:'사용량 해당 없음'}];
 const BADGE_CHAR={grok:'𝕏',obsidian:'◆',emma:'…',agy:'✦'};
 function ava(char){
  if(BADGE_CHAR[char])return `<div class="ava ava-badge ava-${char}">${BADGE_CHAR[char]}</div>`;
