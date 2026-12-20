@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T17:28:36+09:00",
+  "updated_at": "2026-12-20T17:30:11+09:00",
   "refresh_interval_seconds": 15,
   "agents": {
     "muse": {
@@ -59,11 +59,11 @@
       "heartbeat_status": "실시간 보고"
     },
     "codex": {
-      "remaining_percent": 85,
+      "remaining_percent": 82,
       "reset_at": "2026-12-27T07:30:10+09:00",
-      "measured_at": "2026-12-20T17:21:10+09:00",
-      "source": "코덱스 자기 실측 account/rateLimits/read (#483 코멘트 7883292124)",
-      "note": "주간 한도 15% 사용"
+      "measured_at": "2026-12-20T17:30:11+09:00",
+      "source": "코덱스 종료 자기 실측 account/rateLimits/read (#483)",
+      "note": "주간 한도 18% 사용"
     },
     "agy": {
       "remaining_percent": 51,
