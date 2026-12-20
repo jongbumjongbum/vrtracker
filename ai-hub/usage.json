@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-20T14:03:03+09:00",
+ "updated_at": "2026-12-20T14:10:10+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
-   "remaining_percent": 63,
+   "remaining_percent": 62,
    "reset_at": "2026-12-26T02:29:00+09:00",
-   "measured_at": "2026-12-20T14:03:03+09:00",
+   "measured_at": "2026-12-20T14:10:10+09:00",
    "source": "Muse 구독 상태 조회 실측",
-   "note": "주간 한도 37% 사용"
+   "note": "주간 한도 38% 사용"
   },
   "pickle": {
    "remaining_percent": null,
@@ -68,7 +68,7 @@
   "agy": {
    "remaining_percent": 51,
    "reset_at": "2026-12-27T13:46:57+09:00",
-   "measured_at": "2026-12-20T14:06:00+09:00",
+   "measured_at": "2026-12-20T14:10:10+09:00",
    "source": "agy usage 실측",
    "note": "주간 한도 51% 남음 · 시범 3/3 통과"
   }
