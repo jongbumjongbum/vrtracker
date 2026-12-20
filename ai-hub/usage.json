@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T17:12:42+09:00",
+ "updated_at": "2026-12-20T17:16:00+09:00",
  "refresh_interval_seconds": 15,
  "agents": {
   "muse": {
@@ -12,9 +12,9 @@
   "pickle": {
    "remaining_percent": null,
    "reset_at": "2026-12-21T04:00:00+09:00",
-   "measured_at": "2026-12-20T14:11:00+09:00",
-   "source": "피클 자기 보고 (#483 코멘트 7880981138)",
-   "note": "% 미확인 · 앱 내부 조회 불가",
+   "measured_at": "2026-12-20T17:12:00+09:00",
+   "source": "맥미니 SSH 실측 (공식 앱 1.1.10 실행 중, 화면 잠금, 세션 파일 없음)",
+   "note": "% 미확인 · 맥미니 화면 잠금 해제 후 카카오/패스키 로그인 1단계 남음",
    "reset_cycle": "daily",
    "reset_at_confirmed": true,
    "report_interval_seconds": 300,
@@ -34,9 +34,9 @@
   "grok": {
    "remaining_percent": null,
    "reset_at": null,
-   "measured_at": "2026-12-19T18:25:00+09:00",
-   "source": "수집 경로 조사 완료 — 맥미니 디바이스 코드 로그인 대기",
-   "note": "% 미확인 · 맥미니 1회 로그인 필요",
+   "measured_at": "2026-12-20T17:14:00+09:00",
+   "source": "맥미니 레거시 CLI 1.0.116 디바이스 코드 재발급, 승인 대기 중",
+   "note": "% 미확인 · 원장 승인 링크 전달됨",
    "report_interval_seconds": 300,
    "last_heartbeat_at": null,
    "heartbeat_status": "실시간 보고"
@@ -44,9 +44,9 @@
   "claude": {
    "remaining_percent": null,
    "reset_at": null,
-   "measured_at": "2026-12-20T17:12:42+09:00",
-   "source": "알려진 리셋 시각(2026-12-20 17:00 KST) 경과 확인",
-   "note": "리셋 시각 경과 · 재실측 대기"
+   "measured_at": "2026-12-20T17:12:00+09:00",
+   "source": "리셋 17:00 경과 · 맥미니 SSH 키체인 잠금으로 직접 실측 불가, #483 자기보고 지시 게시",
+   "note": "리셋 완료 · 첫 실측 보고 대기"
   },
   "naejong_dots": {
    "remaining_percent": null,
